@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heat Quiz - Class 7</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef3ff;
+            padding: 30px;
+        }
+
+        .quiz-container {
+            background-color: white;
+            max-width: 650px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .question {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        button.option {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            font-size: 16px;
+            cursor: pointer;
+            border: 1px solid #ccc;
+            background-color: #f7f7f7;
+        }
+
+        button.correct {
+            background-color: #c8f7c5;
+            border-color: #2ecc71;
+        }
+
+        button.wrong {
+            background-color: #f7c5c5;
+            border-color: #e74c3c;
+        }
+
+        #feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #nextBtn {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <h1>Heat Quiz</h1>
+    <div class="question" id="question"></div>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <button id="nextBtn" onclick="nextQuestion()">Next Question</button>
+</div>
+
+<script>
+const questions = [
+    ["Heat is a form of?", ["Energy", "Matter", "Force"], 0],
+    ["If the vibration of molecules is high, the object is?", ["Cold", "Heavy", "Hot"], 2],
+    ["Temperature tells us?", ["Amount of heat", "How hot or cold", "Mass"], 1],
+    ["Freezing point of water in Fahrenheit is?", ["0", "32", "212"], 1],
+    ["The state when no heat flows between two bodies is called?",
+     ["Isothermal process", "Thermodynamic equilibrium", "Thermal equilibrium"], 2],
+    ["In solids, heat flows from?",
+     ["Heated side to cooler side", "Cooler side to heated side", "It does not move"], 0],
+    ["Heat transfer in solids takes place by?",
+     ["Conduction", "Convection", "Radiation"], 0],
+    ["Convection occurs in?",
+     ["Solids", "Liquids and gases", "Vacuum"], 1],
+    ["Heat from the Sun reaches the Earth by?",
+     ["Conduction", "Convection", "Radiation"], 2],
+    ["Radiation is maximum when the surface is?",
+     ["Polished", "Shiny", "Dull black"], 2],
+    ["On heating, most substances?",
+     ["Contract", "Expand", "Break"], 1],
+    ["Which of the following is NOT a conductor?",
+     ["Copper", "Iron", "Rubber"], 2],
+    ["Handles of utensils are made of wood or plastic to?",
+     ["Improve grip", "Prevent burns", "Improve looks"], 1],
+    ["We feel warmth from a fire at a distance due to?",
+     ["Convection", "Conduction", "Radiation"], 2],
+    ["A thermos flask works mainly by using?",
+     ["Metal", "Vacuum", "Plastic"], 1]
+];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    answered = false;
+    document.getElementById("feedback").innerText = "";
+    document.getElementById("question").innerText = questions[currentQuestion][0];
+
+    let optionsHTML = "";
+    questions[currentQuestion][1].forEach((option, index) => {
+        optionsHTML += `<button class="option" onclick="checkAnswer(this, ${index})">${option}</button>`;
+    });
+    document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function checkAnswer(button, selected) {
+    if (answered) return;
+    answered = true;
+
+    const correctIndex = questions[currentQuestion][2];
+    const buttons = document.querySelectorAll(".option");
+
+    buttons.forEach((btn, index) => {
+        if (index === correctIndex) {
+            btn.classList.add("correct");
+        }
+    });
+
+    if (selected === correctIndex) {
+        button.classList.add("correct");
+        document.getElementById("feedback").innerText = "Correct answer.";
+        score++;
+    } else {
+        button.classList.add("wrong");
+        document.getElementById("feedback").innerText = "Wrong answer.";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) return;
+
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-container").innerHTML =
+            `<h1>Quiz Completed</h1>
+             <p>Your Score: ${score} / ${questions.length}</p>
+             <p>Created by Md. Ibrahim (Class 7)</p>`;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
